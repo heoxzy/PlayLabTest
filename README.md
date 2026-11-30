@@ -25,21 +25,20 @@ O conjunto cobre os cenários previstos no desafio e amplia a automação de usu
 
 ## Pré-requisitos
 
-- Node.js 20 ou superior (recomendado Node 22).
+- Node.js 20 ou superior (recomendado Node 24).
 - npm.
 - Acesso à aplicação PlayLab.
 
 ## Instalação
 
 ```bash
-npm install
-npx playwright install
+npm ci
+npx playwright install chromium
 ```
 
-Para instalar os navegadores disponíveis no ambiente local:
+Em Linux, também é possível instalar as dependências do sistema:
 
 ```bash
-npx playwright install chromium
 npx playwright install --with-deps chromium
 ```
 
@@ -113,14 +112,23 @@ Os valores de formulário são fictícios. O e-mail de cadastro e a pesquisa neg
 ## Decisões técnicas e limitações
 
 - Page Object é intencionalmente pequeno: encapsula navegação e seletores da tabela sem esconder a intenção dos testes.
-- Chromium é o navegador principal e mobile usa emulação iPhone 13 com Chromium. O workflow GitHub Actions mantém uma matriz preparada para Chromium, Firefox e mobile; o projeto Firefox deve existir na configuração Playwright antes da execução desse item.
+- Chromium é o navegador principal e mobile usa emulação iPhone 13 com Chromium.
 - A extração pública da página confirma os módulos e rótulos, mas não revela todos os estados dinâmicos pós-clique. Por isso, feedback de sucesso do formulário e indicador de ordenação devem ser confirmados na primeira execução real e os seletores ajustados ao DOM observado, se necessário.
 - A validação de acessibilidade cobre um estado ARIA, não uma auditoria WCAG completa.
 - A aplicação é externa e pode mudar; não há backend local ou massa de dados controlada neste projeto.
 
 ## Pipeline CI/CD
 
-O workflow `.github/workflows/tests.yml` executa em `push`, `pull_request` e manualmente (`workflow_dispatch`). A matriz contém `chromium`, `firefox` e `mobile-chromium`, usa Node.js 22, `npm ci`, instala os navegadores no Ubuntu e publica relatório/evidências mesmo quando os testes falham. Como o projeto Firefox ainda não está declarado em `playwright.config.ts`, essa etapa deve ser habilitada adicionando o projeto correspondente antes de usar a matriz completa no GitHub Actions.
+O workflow `.github/workflows/tests.yml` executa em `push`, `pull_request` e manualmente (`workflow_dispatch`). A matriz contém `chromium` e `mobile-chromium`, usa Node.js 24, `npm ci`, instala o Chromium no Ubuntu e publica relatório/evidências mesmo quando os testes falham.
+
+As Actions usadas são `actions/checkout@v7`, `actions/setup-node@v7` e `actions/upload-artifact@v7`, em conformidade com o runtime Node.js 24.
+
+| Projeto | Escopo |
+|---|---|
+| `chromium` | Suite desktop completa |
+| `mobile-chromium` | Cenários responsivos em viewport 390×844 |
+
+Repositório: https://github.com/heoxzy/PlayLabTest
 
 ## Uso de Inteligência Artificial
 
@@ -129,7 +137,6 @@ O projeto foi estruturado com apoio de IA para leitura do enunciado, proposta de
 ## Próximos passos
 
 1. Executar `npm ci`, instalar browsers e validar `npm test`.
-2. Declarar o projeto Firefox em `playwright.config.ts` antes de ativar a linha Firefox da matriz de CI.
-3. Ajustar locators/asserções com base nos resultados reais da versão corrente do PlayLab.
-4. Anexar evidência de uma execução limpa no README ou no GitHub Actions.
-5. Evoluir para axe-core, upload, modais, rede e dados de teste controlados, conforme prioridade.
+2. Ajustar locators/asserções com base nos resultados reais da versão corrente do PlayLab.
+3. Anexar evidências das execuções locais e do GitHub Actions.
+4. Evoluir para Firefox, axe-core, upload, modais, rede e dados de teste controlados, conforme prioridade.
