@@ -132,7 +132,7 @@ Repositório: https://github.com/heoxzy/PlayLabTest
 
 ## Uso de Inteligência Artificial
 
-O projeto foi estruturado com apoio de IA para leitura do enunciado, proposta de arquitetura, matriz de cenários, documentação e geração inicial dos testes. Antes da entrega, o responsável deve executar a suíte contra a aplicação real, conferir o DOM e os resultados, revisar cada seletor/asserção e registrar alterações manuais. A responsabilidade pela validação final e pela explicação técnica é do candidato.
+O projeto foi estruturado com apoio de IA para leitura do enunciado, proposta de arquitetura, matriz de cenários, documentação e geração inicial dos testes. Antes da entrega, o responsável deve executar a suíte contra a aplicação real, conferir o DOM e os resultados, revisar cada seletor/asserção e registrar alterações manuais.
 
 ## Próximos passos
 
