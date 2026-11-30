@@ -1,0 +1,26 @@
+{
+  "name": "front-web-qa-challenge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Suíte E2E Playwright + TypeScript para o desafio PlayLab",
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:mobile": "playwright test --project=mobile-chromium",
+    "test:users": "playwright test tests/users",
+    "test:forms": "playwright test tests/forms",
+    "test:dynamic": "playwright test tests/dynamic",
+    "test:a11y": "playwright test tests/accessibility",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^22.15.30",
+    "typescript": "^5.9.2"
+  }
+}
